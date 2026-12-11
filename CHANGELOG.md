@@ -1,5 +1,5 @@
 # Changelog
-## Unreleased
+## Version 0.3.0 - 2026-12-11
 
 - Added dark/light GUI theme support with dark as the default.
 - Added `~/.config/vyank/settings.json` for persistent theme, font, and window settings.

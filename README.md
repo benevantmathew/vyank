@@ -236,7 +236,7 @@ twine check dist/*
 Install the locally built wheel for testing:
 
 ```sh
-pip install --force-reinstall dist/vyank-0.2.0-py3-none-any.whl
+pip install --force-reinstall dist/vyank-0.3.0-py3-none-any.whl
 ```
 
 Run the installed command:
@@ -252,7 +252,7 @@ twine upload dist/*
 ## 📌 Package Metadata
 
 - Package name: `vyank`
-- Current version: `0.2.0`
+- Current version: `0.3.0`
 - Python requirement: `>=3.10`
 - License: MIT
 - Author: Benevant Mathew
