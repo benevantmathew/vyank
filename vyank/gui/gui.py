@@ -3,24 +3,30 @@ from tkinter import ttk
 
 from vyank.application.config import Config
 from vyank.application.core import YTubeDownloader
+from vyank.basic_functions.settings import get_user_settings_path, load_ui_settings
 from vyank.gui.tab_base import ChannelTab, GeneralTab, PlaylistTab
+from vyank.gui.theme import apply_theme
 
 
 class YTubeDownloaderGUI:
     """Main GUI class for the YouTube Downloader."""
 
-    def __init__(self, root):
+    def __init__(self, root, ui_settings=None):
         self.root = root
+        self.ui_settings = ui_settings or load_ui_settings(get_user_settings_path())
         self.root.title(f"YTube Downloader v{Config.VERSION}")
-        self.root.geometry("500x540")
+        self.root.geometry(
+            f"{self.ui_settings['window_width']}x{self.ui_settings['window_height']}"
+        )
 
         # Initialize downloader and shared variables
         self.downloader = YTubeDownloader(Config.DEFAULT_DOWNLOADER_BACKEND)
         self.download_mode = tk.StringVar(value="video")  # Shared download mode
         self.download_backend = tk.StringVar(value=Config.DEFAULT_DOWNLOADER_BACKEND)
 
-        # Create GUI components
+        # Create GUI components, then apply the dark/light theme to all of them
         self.create_widgets()
+        apply_theme(self.root, self.ui_settings)
 
     def create_widgets(self):
         # Download engine selection at the top of the window.

@@ -1,4 +1,10 @@
 # Changelog
+## Unreleased
+
+- Added dark/light GUI theme support with dark as the default.
+- Added `~/.config/vyank/settings.json` for persistent theme, font, and window settings.
+- Added `--theme {dark,light}`, `--font_size`, `--zoom`, and `--version` command-line options.
+
 ## Version 0.2.0 - 2026-08-28
 
 - Added `yt-dlp` as the default downloader backend.

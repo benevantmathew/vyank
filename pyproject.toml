@@ -64,6 +64,9 @@ include-package-data = true
 include = ["vyank", "vyank.*"]
 namespaces = true
 
+[tool.setuptools.package-data]
+vyank = ["application/settings.json"]
+
 [dependency-groups]
 dev = [
     "build>=1.5.0",

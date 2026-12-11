@@ -7,7 +7,7 @@ class TabBase:
     """Base class for tabs in the downloader GUI."""
     def __init__(self, master, tab_name, downloader:YTubeDownloader, download_mode):
         self.downloader = downloader  # Instance of YTubeDownloader
-        self.frame = tk.Frame(master, padx=10, pady=10, background="light grey")
+        self.frame = tk.Frame(master, padx=10, pady=10)
         self.frame.pack(fill=tk.BOTH, expand=True)
 
         self.download_mode = download_mode  # Shared download mode variable
@@ -36,17 +36,17 @@ class TabBase:
         mode_label = tk.Label(self.frame, text="Select Download Mode:")
         mode_label.pack(pady=10)
 
-        modes_frame = tk.Frame(self.frame, background="light grey")
+        modes_frame = tk.Frame(self.frame)
         modes_frame.pack(pady=5)
 
         video_radio = tk.Radiobutton(
-            modes_frame, text="Video", variable=self.download_mode, value="video", background="light grey"
+            modes_frame, text="Video", variable=self.download_mode, value="video"
         )
         audio_radio = tk.Radiobutton(
-            modes_frame, text="Audio", variable=self.download_mode, value="audio", background="light grey"
+            modes_frame, text="Audio", variable=self.download_mode, value="audio"
         )
         video_audio_radio = tk.Radiobutton(
-            modes_frame, text="Video and Audio", variable=self.download_mode, value="video_audio", background="light grey"
+            modes_frame, text="Video and Audio", variable=self.download_mode, value="video_audio"
         )
 
         video_radio.pack(side=tk.LEFT, padx=5)
